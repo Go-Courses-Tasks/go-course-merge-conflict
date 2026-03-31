@@ -9,9 +9,9 @@ type Order struct {
 	Price    float64
 }
 
-// Total возвращает итоговую стоимость заказа
+// Total возвращает итоговую стоимость заказа со скидкой 10%
 func (o Order) Total() float64 {
-	return float64(o.Quantity) * o.Price
+	return float64(o.Quantity) * o.Price * 0.90 // скидка 10%
 }
 
 func main() {
@@ -24,5 +24,6 @@ func main() {
 	fmt.Printf("Товар:    %s\n", order.Product)
 	fmt.Printf("Кол-во:   %d шт.\n", order.Quantity)
 	fmt.Printf("Цена:     %.2f ₽\n", order.Price)
+	fmt.Printf("Скидка:   10%%\n")
 	fmt.Printf("Итого:    %.2f ₽\n", order.Total())
 }
